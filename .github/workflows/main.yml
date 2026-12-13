@@ -19,7 +19,7 @@ jobs:
           VERSION=$(echo ${GITHUB_SHA} | cut -c1-8)
           TAGS="${DOCKER_IMAGE}:${VERSION}"
           TAGS="$TAGS,${DOCKER_IMAGE}:nightly"
-          echo ::set-output name=tags::${TAGS}
+          echo "tags=${TAGS}" >> "$GITHUB_OUTPUT"
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v4
@@ -31,7 +31,8 @@ jobs:
           username: kubevip
           password: ${{ secrets.DOCKERHUB_KUBEVIP_TOKEN }}
 
-      - name: Build and push main branch 
+      - name: Build and push main branch
+        id: docker_build
         uses: docker/build-push-action@v7
         with:
           context: .
